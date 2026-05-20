@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Napredne teme | Aegis</title>
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    (function(){ var t=localStorage.getItem('aegis-theme'); if(t==='dark') document.body.classList.add('dark'); })();
+  </script>
+</head>
+<body>
+
+<header></header>
+
+<section class="hero-subpage">
+  <div class="container fade-in">
+    <div class="hero-eyebrow">Napredne teme</div>
+    <h2>Napredno u kibernetičkoj sigurnosti</h2>
+    <p>Web sigurnost, kriptografija, operativni sustavi, forenzika, reverzno inženjerstvo i CTF natjecanja.</p>
+  </div>
+</section>
+
+<section class="container page">
+
+  <!-- ─── KIBERNETIČKA SIGURNOST — UVOD ─── -->
+  <div class="section-label">Što je kibernetička sigurnost?</div>
+
+  <div class="ctf-block fade-in">
+    <h3>Pregled područja</h3>
+    <p>Kibernetička sigurnost bavi se zaštitom računalnih sustava, mreža i podataka od neovlaštenog pristupa, napada i oštećenja. Njezin je cilj očuvati povjerljivost, integritet i dostupnost informacija, čime štiti korisnike, organizacije i kritičnu infrastrukturu od kibernetičkih prijetnji.</p>
+    <p>Kibernetička sigurnost obuhvaća različite teme poput web sigurnosti, kriptografije, mreža, operacijskih sustava, forenzike, reverznog inženjerstva i binarne eksploatacije. Važan dio razvoja znanja i vještina predstavljaju i CTF (Capture The Flag) natjecanja — koja kroz teorijske i praktične zadatke potiču analizu sustava, pronalazak ranjivosti te razvoj obrambenih i napadačkih tehnika.</p>
+    <p>Osim natjecateljskog karaktera, ovakve platforme razvijaju analitičko razmišljanje, timski rad i profesionalne kompetencije potrebne u industriji i istraživanju.</p>
+  </div>
+
+  <!-- ─── WEB SIGURNOST ─── -->
+  <div class="section-label" id="web">Web sigurnost</div>
+
+  <div class="ctf-block fade-in">
+    <h3>Što je web sigurnost?</h3>
+    <p>Web sigurnost bavi se zaštitom web aplikacija, web poslužitelja i korisničkih podataka od napada i zlouporabe. Cilj joj je spriječiti krađu podataka, uništavanje rada bilo kojih web platformi i spriječiti neovlaštene pristupe.</p>
+    <p>Web sigurnost obuhvaća teme poput sigurnosti kod prijave i autentifikacije, zaštite baza podataka, upravljanja sesijama te sprječavanja napada kao što su SQL injekcija, XSS, SSTI, IDOR i drugi napadi koji koriste slabe točke u logici ili izvedbi sustava. U CTF natjecanjima zadaci iz web sigurnosti zahtijevaju analizu web-aplikacija i poslužitelja te pronalazak ranjivosti kako bi se došlo na veću razinu pristupa.</p>
+  </div>
+
+  <div class="ctf-block fade-in">
+    <h3>CTF primjer — Web sigurnost: Onemogućena opcija ankete</h3>
+    <p>Riješavanje zadataka web sigurnosti može biti vrlo lako, ali i vrlo teško. Slijedi jedan zadatak u kojemu nam je dana web-stranica koja se sastoji od ankete.</p>
+    <p>Analizom stranice može se vidjeti da je jedna od opcija ankete <strong>"Najdraža riječ mi je 'flag'"</strong> — što nam vrlo vjerojatno daje flag. Nažalost, ne možemo je odmah kliknuti. Koristimo <em>Inspect Element</em> i tražimo dio koda koji je upotrijebljen za anketu. Analizom cijelog koda dolazimo do ovog dijela:</p>
+    <div class="code-snippet"><span class="cm">&lt;div&gt;</span>
+  <span class="cm">&lt;label for="flag" style="color:#9198aa;"&gt;</span><span class="ca">Najdraža riječ mi je "flag"</span><span class="cm">&lt;/label&gt;</span>
+  &lt;input type="checkbox" id="flag" name="flag" <span class="ca">disabled="disabled"</span>&gt;
+<span class="cm">&lt;/div&gt;</span></div>
+    <p>Jasno je da kako bismo dobili flag trebamo samo promijeniti atribut <code>disabled</code> u <code>enabled</code> (ili ga ukloniti). Nakon što smo to napravili, željenu opciju možemo odabrati, pritisnemo Submit i ispiše nam se flag.</p>
+    <p><strong>Naučena lekcija:</strong> Nikada ne oslanjajte se samo na klijentsku stranu za sigurnosna ograničenja. Svaka provjera mora biti i na poslužiteljskoj strani.</p>
+  </div>
+
+  <!-- ─── KRIPTOGRAFIJA ─── -->
+  <div class="section-label" id="kriptografija">Kriptografija</div>
+
+  <div class="ctf-block fade-in">
+    <h3>Što je kriptografija?</h3>
+    <p>Kriptografija je znanost koja se bavi zaštitom podataka i poruka kako bi ih mogle čitati i razumjeti samo ovlaštene osobe. Njezina je svrha očuvati povjerljivost i sigurnost informacija u digitalnom okruženju.</p>
+    <p>Danas je kriptografija ključan dio gotovo svih informacijskih sustava jer se podaci stalno razmjenjuju putem interneta. Koristi se za zaštitu privatnih, osobnih i osjetljivih informacija te predstavlja temelj sigurne digitalne komunikacije.</p>
+  </div>
+
+  <div class="ctf-block fade-in">
+    <h3>CTF primjer — Kriptografija: Base64 + Vigenerova šifra</h3>
+    <p>Zadatak iz kriptografije: dobili smo slijed znakova u kojima bi trebao biti flag. Trebamo doći do flaga kriptografskim tehnikama. Slijed je sljedeći:</p>
+    <div class="code-snippet"><span class="ca">UHB5cSBtcSBQUFlR</span></div>
+    <p>Analizom ovog slijeda možemo odmah zaključiti da je kod u bazi 64 (Base64) — karakterizira ga skup znakova A–Z, a–z, 0–9, + i /. Stavljamo tekst u Base64 dekoder (npr. dcode.fr):</p>
+    <div class="code-snippet"><span class="cm">Ulaz (Base64):</span>  <span class="ca">UHB5cSBtcSBQUFlR</span>
+<span class="cm">Izlaz (dekod.):</span>  <span class="ca">Ppyq mq PPyQ</span></div>
+    <p>Vidimo da je tekst uspješno preveden, ali nema smisla. Zaključujemo da su slova vjerojatno premještena. Jedna od poznatijih šifri za premještanje slova je <strong>Vigenerova šifra</strong>. Možemo pretpostaviti da je jedna od riječi <em>flag</em>, pa u dekoder unosimo poznatu riječ kao pomoć pri analizi. Na dcode.fr postavimo dekodiranje prema Vigenerovoj šifri:</p>
+    <div class="code-snippet"><span class="cm">Šifrirani tekst:</span> <span class="ca">Ppyq mq PPyQ</span>
+<span class="cm">Ključ (KEY):    </span> <span class="ca">KEY</span>
+<span class="cm">Rezultat:       </span> <span class="ca">Flag is FLAG</span></div>
+    <p>Potvrđeno — bila je Vigenerova šifra s ključem <strong>KEY</strong>. Kombinacija daje razumljiv tekst: <em>"Flag is FLAG"</em> — zadatak je gotov.</p>
+    <p><strong>Naučena lekcija:</strong> Uvijek analizirajte format podataka (Base64, hex, binarno...) prije pokušaja dešifriranja. Višestruke razine šifriranja su uobičajene u CTF zadacima.</p>
+  </div>
+
+  <!-- ─── MREŽE ─── -->
+  <div class="section-label">Mreže</div>
+
+  <div class="ctf-block fade-in">
+    <h3>Računalne mreže</h3>
+    <p>Računalna mreža je sustav međusobno povezanih uređaja — poput računala, mobitela i pametnih uređaja — koji mogu razmjenjivati podatke i dijeliti resurse. Mreže omogućuju pristup internetu, dijeljenje datoteka i zajedničko korištenje resursa.</p>
+    <p>Prema veličini razlikujemo <strong>LAN</strong> (lokalnu mrežu), <strong>MAN</strong> (gradsku mrežu) i <strong>WAN</strong> (široku, globalnu mrežu poput interneta).</p>
+    <p>Komunikacija između uređaja odvija se prema određenim pravilima koja se nazivaju <strong>protokoli</strong>, među kojima su IP, TCP, UDP i HTTP. HTTP je protokol koji omogućuje prijenos podataka između web preglednika i poslužitelja — temelj je učitavanja web stranica na internetu.</p>
+  </div>
+
+  <!-- ─── ORGANIZACIJSKI I LJUDSKI FAKTORI ─── -->
+  <div class="section-label">Organizacijski i ljudski faktori</div>
+
+  <div class="ctf-block fade-in">
+    <h3>Uloga čovjeka u sigurnosti</h3>
+    <p>U kibernetičkoj sigurnosti važnu ulogu nemaju samo tehničke mjere zaštite, već i ljudi koji koriste sustave. Ljudska pogreška, nepažnja, neznanje ili loša organizacijska pravila često predstavljaju najslabiji dio sigurnosti.</p>
+    <p>Ako zaposlenici nisu educirani ili ako organizacija nema jasne sigurnosne procedure, povećava se rizik od napada i curenja podataka. Napadači upravo te slabosti iskorištavaju — ciljajući ponašanje korisnika umjesto samog sustava.</p>
+  </div>
+
+  <!-- ─── OPERATIVNI SUSTAVI ─── -->
+  <div class="section-label" id="os">Operativni sustavi</div>
+
+  <div class="ctf-block fade-in">
+    <h3>Što je operativni sustav?</h3>
+    <p>Operativni sustav je skup programa koji upravlja računalom, povezuje hardver i softver te korisniku pruža sučelje za rad. Omogućuje izvršavanje aplikacija, upravljanje datotekama, memorijom i ostalim uređajima.</p>
+    <p>Najpoznatiji sustavi za korisnike su <strong>Windows</strong>, <strong>macOS</strong>, <strong>iOS</strong> i <strong>Android</strong>, dok je za servere i profesionalnu infrastrukturu najvažniji <strong>Linux</strong> — kojeg koristi više od 96% servera na svijetu.</p>
+    <div class="os-grid">
+      <div class="os-card">
+        <h4>Windows</h4>
+        <p>Razvijen od Microsofta — trenutno najpopularniji OS. Ažuriran, jednostavan za korištenje, s dobro razvijenim korisničkim sučeljem. Podržava velik spektar aplikacija. Zatvoren izvorni kod. Trenutno najnovija verzija: Windows 11.</p>
+      </div>
+      <div class="os-card">
+        <h4>macOS</h4>
+        <p>Dizajniran od Applea, ekskluzivan za Apple uređaje (MacBook, iMac). Odlično integriran s ostalim Apple uređajima. Jednostavan i intuitivan. Popularan kod korisnika koji već imaju Apple ekosistem.</p>
+      </div>
+      <div class="os-card">
+        <h4>Linux</h4>
+        <p>Open-source OS čiji je izvorni kod javno dostupan i besplatan. Najčešće se koristi na serverima i u sigurnosnoj industriji. Postoji bezbroj distribucija (Ubuntu, Mint, Debian, Arch). Visoko prilagodljiv i moćan.</p>
+      </div>
+      <div class="os-card">
+        <h4>Android & iOS</h4>
+        <p>Android je open-source, koriste ga većina mobilnih uređaja — fleksibilan i kompatibilan. iOS je Appleov OS, ekskluzivan za iPhone/iPad — siguran, stabilan i savršeno integriran u Apple ekosistem.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── PRIVATNOST I CENZURA ─── -->
+  <div class="section-label">Privatnost i cenzura</div>
+
+  <div class="ctf-block fade-in">
+    <h3>Privatnost na internetu</h3>
+    <p>Privatnost je osnovno ljudsko pravo, ali na internetu se često narušava — bilo namjerno ili nenamjerno. Cilj privatnosti nije potpuna nevidljivost, nego zaštita osobnih podataka i sigurnost korisnika od napada.</p>
+    <p><strong>HTTP kolačići trećih strana:</strong> Web stranice često koriste programe trećih strana koji prate aktivnosti korisnika. Primjerice, Instagram ili TikTok pamte što korisnik komentira ili pregleda, što može dovesti do eksploatacije osobnih podataka ako nisu dovoljno zaštićeni.</p>
+    <p><strong>DNS (Domain Name System):</strong> DNS prevodi nazive domena u IP adrese, ali ne šifrira informacije — što omogućuje ISP-ovima ili drugim korisnicima mreže da vide koje web stranice koristimo. Rješenja uključuju DNS enkripciju putem TLS-a ili HTTPS-a (DNS-over-TLS, DNS-over-HTTPS).</p>
+  </div>
+
+  <!-- ─── IZVIĐANJE ─── -->
+  <div class="section-label">Izviđanje (Recon)</div>
+
+  <div class="ctf-block fade-in">
+    <h3>Što je izviđanje?</h3>
+    <p>Izviđanje je početna faza koju napadač vrši tijekom Pen-Testa (Penetration Test). Cilj izviđanja je prikupiti što više informacija o meti prije izvršavanja napada. Recon se može promatrati kao istraživanje mete — igranje ulogom web detektiva.</p>
+    <p>Ovo je često <strong>najduža faza</strong> jer kvalitetno izviđanje postavlja temelj za uspješan napad. Prikupljaju se informacije poput IP adresa, otvorenih portova, korištenih tehnologija, zaposlenika, e-mail adresa i slabih točaka u infrastrukturi.</p>
+  </div>
+
+  <!-- ─── DETEKCIJA NAPADA ─── -->
+  <div class="section-label">Detekcija napada i odgovor na incidente</div>
+
+  <div class="ctf-block fade-in">
+    <h3>IDS i IPS sustavi</h3>
+    <p><strong>Detekcija napada (IDS — Intrusion Detection System)</strong> je sustav za otkrivanje napada i sumnjivog ili zlonamjernog ponašanja na sustavu. Analizira logove, prepoznaje anomalije te detektira poznate i nove vrste napada. IDS <em>upozorava</em> — ne poduzima akciju sam.</p>
+    <p><strong>Odgovor na incidente (IPS — Intrusion Prevention System)</strong> predstavlja reakciju na otkriveni napad te poduzima mjere za njegovo sprječavanje i ublažavanje posljedica kroz nekoliko definiranih faza: identifikaciju, sadržavanje, iskorjenjivanje, obnavljanje i post-incident analizu.</p>
+  </div>
+
+  <!-- ─── FORENZIKA ─── -->
+  <div class="section-label" id="forenzika">Digitalna forenzika</div>
+
+  <div class="ctf-block fade-in">
+    <h3>Kibernetička forenzika</h3>
+    <p>Kibernetička forenzika slična je kriminalističkoj forenzici, ali se fokusira na računala, mreže i digitalne uređaje. Njezin je cilj prikupljanje, analiza i očuvanje digitalnih dokaza kako bi se rekonstruirali prošli događaji.</p>
+    <p>Dokazi mogu uključivati datoteke, podatke s diska, web stranice i logove aktivnosti. Forenzika se često koristi za istraživanje kibernetičkih napada, vraćanje obrisanih podataka i otkrivanje izvora napada.</p>
+    <p>Svi koraci moraju biti <strong>pažljivo dokumentirani</strong> kako bi dokazi mogli biti korišteni na sudu — lanac dokaznog materijala mora ostati netaknut.</p>
+  </div>
+
+  <!-- ─── REVERZNO INŽENJERSTVO ─── -->
+  <div class="section-label">Reverzno inženjerstvo i analiza zloćudnih programa</div>
+
+  <div class="ctf-block fade-in">
+    <h3>Reverzno inženjerstvo</h3>
+    <p>Reverzno inženjerstvo u kibernetičkoj sigurnosti je proces analize i rastavljanja programa kako bi se razumio njegov način rada — posebno kada izvorni kod nije dostupan. Promatranjem kako program obrađuje određene podatke moguće je zaključiti kako funkcionira njegova unutarnja logika.</p>
+    <p>Ova metoda koristi se za <strong>sigurnosne analize</strong>, otkrivanje ranjivosti i razumijevanje zlonamjernog softvera. Međutim, može se koristiti i za piratstvo — napadači uklanjaju zaštite i mehanizme autorizacije.</p>
+    <p>Alati koji se koriste uključuju: <strong>Ghidra</strong> (NSA-ov besplatni alat), <strong>IDA Pro</strong>, <strong>Radare2</strong> i <strong>x64dbg</strong> za dinamičku analizu.</p>
+  </div>
+
+  <!-- ─── BINARNA EKSPLOATACIJA ─── -->
+  <div class="section-label">Binarna eksploatacija</div>
+
+  <div class="ctf-block fade-in">
+    <h3>Binary Exploitation</h3>
+    <p>Binarna eksploatacija je polje u kibernetičkoj sigurnosti koje traži i iskorištava ranjivosti u kompajliranim (prevedenim) binarnim datotekama. Za razliku od web sigurnosti koja radi s izvornim kodom koji se može pročitati, ovdje radimo izravno s mašinskim kodom.</p>
+    <p>Uobičajene tehnike uključuju <strong>buffer overflow</strong> (prekoračenje međuspremnika), <strong>format string</strong> napade, <strong>heap exploitation</strong> i zaobilaženje sigurnosnih mehanizama poput ASLR-a i stack canariesa.</p>
+    <p>Ovo je jedno od najtežih područja u CTF natjecanjima — zahtijeva dobro razumijevanje arhitekture procesora, operativnih sustava i načina na koji kompajler generira kod.</p>
+  </div>
+
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">Aegis<span class="footer-slash">//</span>Sustav</div>
+      <div class="footer-links">
+        <a href="index.html">Početna</a>
+        <a href="basics.html">Osnove</a>
+        <a href="threats.html">Prijetnje</a>
+        <a href="advanced.html">Napredno</a>
+        <a href="quiz.html">Kviz</a>
+        <a href="contact.html">Kontakt</a>
+      </div>
+    </div>
+    <div class="footer-copy">© 2026 Aegis · Samo za obrazovne svrhe</div>
+  </div>
+</footer>
+
+<script defer src="nav.js"></script>
+<script defer src="darkmode.js"></script>
+<script defer src="script.js"></script>
+</body>
+</html>

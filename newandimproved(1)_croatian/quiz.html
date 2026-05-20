@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Provjera znanja | Aegis</title>
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    (function(){ var t=localStorage.getItem('aegis-theme'); if(t==='dark') document.body.classList.add('dark'); })();
+  </script>
+</head>
+<body>
+
+<header></header>
+
+<section class="hero-subpage">
+  <div class="container fade-in">
+    <div class="hero-eyebrow">Provjera znanja</div>
+    <h2>Kviz kibernetičke sigurnosti</h2>
+    <p>15 pitanja o prijetnjama, najboljim praksama i temeljnim konceptima. Možete li postići 100%?</p>
+  </div>
+</section>
+
+<section class="container page">
+  <div class="quiz-wrapper">
+
+    <div class="quiz-meta-bar">
+      <span id="questionCounter" style="font-family:'Space Mono',monospace;font-size:11px;color:var(--text-muted);font-weight:700;letter-spacing:1px;text-transform:uppercase;">P.01 / 15</span>
+      <span id="scoreTracker" style="font-family:'Space Mono',monospace;font-size:11px;color:var(--accent);font-weight:700;letter-spacing:1px;">REZULTAT: 00</span>
+    </div>
+    <div class="quiz-progress-bar">
+      <div class="quiz-progress-fill" id="progressFill" style="width: 0%;"></div>
+    </div>
+
+    <div class="quiz-card" id="quizCard">
+      <div class="quiz-question-num" id="questionNum">Pitanje 01</div>
+      <p class="quiz-question" id="questionText"></p>
+      <div class="quiz-options" id="optionsContainer"></div>
+      <div class="quiz-feedback" id="feedback"></div>
+      <button class="quiz-next-btn" id="nextBtn" onclick="nextQuestion()">Sljedeće //</button>
+    </div>
+
+    <div class="quiz-results" id="resultsScreen" style="display:none;">
+      <div class="score-circle">
+        <span class="score-num" id="finalScore">00</span>
+        <span class="score-label">od 15</span>
+      </div>
+      <h3 id="resultTitle"></h3>
+      <p id="resultMessage"></p>
+      <div id="badgeArea" style="font-size:40px;margin-bottom:22px;"></div>
+      <button class="quiz-restart-btn" onclick="restartQuiz()">Ponovi //</button>
+      <br><br>
+      <a href="basics.html" style="color:var(--text-muted);font-weight:600;text-decoration:none;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:1px;text-transform:uppercase;">Ponovi osnove //</a>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">Aegis<span class="footer-slash">//</span>Sustav</div>
+      <div class="footer-links">
+        <a href="index.html">Početna</a>
+        <a href="basics.html">Osnove</a>
+        <a href="threats.html">Prijetnje</a>
+        <a href="advanced.html">Napredno</a>
+        <a href="quiz.html">Kviz</a>
+        <a href="contact.html">Kontakt</a>
+      </div>
+    </div>
+    <div class="footer-copy">© 2026 Aegis · Samo za obrazovne svrhe</div>
+  </div>
+</footer>
+
+<script>
+const questions = [
+  {
+    question: "Za što stoji kratica 'HTTPS'?",
+    options: [
+      "HyperText Transfer Protocol Secure",
+      "High Transfer Text Protocol System",
+      "HyperText Transmission Protection Standard",
+      "Hosted Text Transfer Protocol Service"
+    ],
+    correct: 0,
+    explanation: "HTTPS stoji za HyperText Transfer Protocol Secure. Slovo 'S' znači da je veza šifrirana pomoću TLS/SSL protokola, što štiti podatke u prijenosu."
+  },
+  {
+    question: "Koja od ovih lozinki je najjača?",
+    options: [
+      "password123",
+      "ImeKucke2005",
+      "T#9mK!vL2@qZ",
+      "12345678"
+    ],
+    correct: 2,
+    explanation: "Jaka lozinka koristi nasumične znakove uključujući velika slova, mala slova, brojeve i simbole — bez prepoznatljivih riječi ili obrazaca."
+  },
+  {
+    question: "Što je phishing?",
+    options: [
+      "Vrsta napada na vatrozid",
+      "Lažne poruke koje varaju korisnike da otkriju osjetljive podatke",
+      "Softver koji nadzire mrežni promet",
+      "Metoda šifriranja datoteka"
+    ],
+    correct: 1,
+    explanation: "Phishing koristi obmanjujuće e-poruke, SMS-ove ili web stranice koje oponašaju pouzdane izvore kako bi ukrali vjerodajnice, osobne podatke ili instalirali malware."
+  },
+  {
+    question: "Što dvofaktorska autentifikacija (2FA) dodaje vašoj prijavi?",
+    options: [
+      "Zahtjev za dužom lozinkom",
+      "Drugu provjeru e-poštom",
+      "Drugi korak provjere identiteta osim lozinke",
+      "Šifriranu korisničku oznaku"
+    ],
+    correct: 2,
+    explanation: "2FA dodaje drugi korak — poput koda iz aplikacije, SMS-a ili hardverskog ključa — tako da čak i ukradena lozinka sama po sebi nije dovoljna za pristup računu."
+  },
+  {
+    question: "Što je ransomware?",
+    options: [
+      "Softver koji ubrzava računalo",
+      "Vrsta antivirusnog programa",
+      "Malware koji šifrira datoteke i traži plaćanje za vraćanje pristupa",
+      "Alat za nadzor mreže"
+    ],
+    correct: 2,
+    explanation: "Ransomware šifrira vaše datoteke ili zaključava sustav i traži plaćanje otkupnine (često u kriptovaluti) u zamjenu za ključ za dešifriranje."
+  },
+  {
+    question: "Što je CIA trojka u kibernetičkoj sigurnosti?",
+    options: [
+      "Smjernice Središnje obavještajne agencije",
+      "Povjerljivost, Integritet i Dostupnost",
+      "Arhitektura kibernetičke infrastrukture",
+      "Kontrola, Izolacija i Pristup"
+    ],
+    correct: 1,
+    explanation: "CIA trojka — Povjerljivost (Confidentiality), Integritet (Integrity) i Dostupnost (Availability) — čini tri temeljna načela koja vode sve odluke i dizajn kibernetičke sigurnosti."
+  },
+  {
+    question: "Čemu primarno služi VPN?",
+    options: [
+      "Ubrzavanju internetske veze",
+      "Blokiranju reklama na web stranicama",
+      "Šifriranju internetskog prometa i maskiranju IP adrese",
+      "Skeniranju uređaja na viruse"
+    ],
+    correct: 2,
+    explanation: "VPN (Virtualna privatna mreža) šifrira vaš internetski promet i usmjerava ga kroz poslužitelj na drugom mjestu, čuvajući vašu privatnost i skrivajući pravu IP adresu."
+  },
+  {
+    question: "Što opisuje Man-in-the-Middle (MitM) napad?",
+    options: [
+      "Preopterećenje poslužitelja zahtjevima",
+      "Varanje nekoga da otkrije lozinku",
+      "Presretanje komunikacije između dvije strane bez njihova znanja",
+      "Instaliranje softvera koji bilježi pritiske tipki"
+    ],
+    correct: 2,
+    explanation: "U MitM napadu napadač se tajno postavlja između dvije strane koje komuniciraju kako bi presreo, pročitao ili izmijenio razmijenjene podatke."
+  },
+  {
+    question: "Što je pravilo sigurnosnih kopija 3-2-1?",
+    options: [
+      "3 lozinke, 2 uređaja, 1 cloud račun",
+      "3 kopije podataka, na 2 različita medija, s 1 kopijom izvan lokacije",
+      "Sigurnosna kopija svaka 3 dana, 2 tjedna i 1 mjesec",
+      "3 antivirusna skeniranja, 2 vatrozida, 1 VPN"
+    ],
+    correct: 1,
+    explanation: "Pravilo 3-2-1: čuvajte 3 ukupne kopije podataka, na 2 različite vrste medija, s 1 kopijom izvan lokacije ili offline radi zaštite od ransomwarea i katastrofa."
+  },
+  {
+    question: "Što socijalni inženjering primarno iskorištava?",
+    options: [
+      "Zastarjele operativne sustave",
+      "Slabe vatrozide",
+      "Ljudsku psihologiju i povjerenje",
+      "Nešifrirane Wi-Fi mreže"
+    ],
+    correct: 2,
+    explanation: "Socijalni inženjering iskorištava ljudsko povjerenje, emocije (hitnost, strah, znatiželju) i autoritet — umjesto tehničkih ranjivosti — kako bi manipulirao žrtvama."
+  },
+  {
+    question: "Zašto je opasno koristiti istu lozinku na više stranica?",
+    options: [
+      "Čini lozinke lakšim za pogađanje",
+      "Proboj na jednoj stranici otkriva sve vaše ostale račune",
+      "Web stranice dijele baze podataka lozinki",
+      "Usporava brzinu prijave"
+    ],
+    correct: 1,
+    explanation: "Ako jedna stranica doživi povredu podataka i vaša lozinka procuri, napadači koriste 'punjenje vjerodajnicama' da isprobaju tu lozinku na bankarskim, e-mail i drugim stranicama."
+  },
+  {
+    question: "Što radi vatrozid?",
+    options: [
+      "Uklanja viruse s vašeg uređaja",
+      "Ubrzava vašu internetsku vezu",
+      "Nadzire i filtrira mrežni promet prema sigurnosnim pravilima",
+      "Šifrira datoteke na vašem tvrdom disku"
+    ],
+    correct: 2,
+    explanation: "Vatrozid djeluje kao vratar — nadzire dolazni i odlazni mrežni promet i blokira veze koje krše konfigurirane sigurnosne propise."
+  },
+  {
+    question: "Koja vrsta Wi-Fi mreže je najsigurnija za bankarstvo?",
+    options: [
+      "Javni Wi-Fi kafića",
+      "Wi-Fi hotelskih gostiju",
+      "Vaša vlastita zaštićena kućna mreža s WPA3",
+      "Besplatni Wi-Fi aerodroma"
+    ],
+    correct: 2,
+    explanation: "Vaša vlastita kućna mreža s WPA3 enkripcijom daleko je sigurnija od javnog Wi-Fi-a. Javne mreže često nisu šifrirane, omogućavajući napadačima presretanje prometa."
+  },
+  {
+    question: "Što je enkripcija?",
+    options: [
+      "Trajno brisanje datoteka s uređaja",
+      "Pretvaranje podataka u nečitljiv format koji zahtijeva ključ za dekodiranje",
+      "Skeniranje softvera na ranjivosti",
+      "Sigurnosno kopiranje podataka u oblak"
+    ],
+    correct: 1,
+    explanation: "Enkripcija miješa podatke pomoću matematičkog algoritma tako da samo netko s ispravnim ključem može pročitati sadržaj — štiteći ga od neovlaštenog pristupa."
+  },
+  {
+    question: "Što je DDoS napad?",
+    options: [
+      "Softver koji tiho krade osobne podatke",
+      "Napad koji pogađa lozinku isprobavanjem tisuća kombinacija",
+      "Preopterećenje poslužitelja ili mreže masovnim prometom radi nedostupnosti",
+      "Vrsta phishing napada putem telefonskih poziva"
+    ],
+    correct: 2,
+    explanation: "DDoS (Distribuirani napad uskraćivanjem usluge) poplavi cilj prometom iz mnogih izvora istovremeno, preopterećujući ga dok se ne sruši ili postane nedostupan."
+  }
+];
+
+let current = 0, score = 0, answered = false;
+function pad(n) { return n < 10 ? '0' + n : '' + n; }
+
+function loadQuestion() {
+  answered = false;
+  const q = questions[current];
+  const total = questions.length;
+  document.getElementById('questionNum').textContent = `Pitanje ${pad(current + 1)}`;
+  document.getElementById('questionCounter').textContent = `P.${pad(current + 1)} / ${total}`;
+  document.getElementById('questionText').textContent = q.question;
+  document.getElementById('progressFill').style.width = `${(current / total) * 100}%`;
+
+  const feedback = document.getElementById('feedback');
+  feedback.className = 'quiz-feedback';
+  feedback.textContent = '';
+
+  const nextBtn = document.getElementById('nextBtn');
+  nextBtn.className = 'quiz-next-btn';
+  nextBtn.textContent = current === total - 1 ? 'Rezultati //' : 'Sljedeće //';
+
+  const container = document.getElementById('optionsContainer');
+  container.innerHTML = '';
+  q.options.forEach((option, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'quiz-option';
+    btn.textContent = option;
+    btn.addEventListener('click', () => selectAnswer(i));
+    container.appendChild(btn);
+  });
+
+  const card = document.getElementById('quizCard');
+  card.style.animation = 'none'; card.offsetHeight; card.style.animation = '';
+}
+
+function selectAnswer(index) {
+  if (answered) return;
+  answered = true;
+  const q = questions[current];
+  const buttons = document.querySelectorAll('.quiz-option');
+  const feedback = document.getElementById('feedback');
+  buttons.forEach(btn => btn.disabled = true);
+  if (index === q.correct) {
+    buttons[index].classList.add('correct');
+    score++;
+    document.getElementById('scoreTracker').textContent = `REZULTAT: ${pad(score)}`;
+    feedback.className = 'quiz-feedback correct show';
+    feedback.textContent = `✓ Točno. ${q.explanation}`;
+  } else {
+    buttons[index].classList.add('wrong');
+    buttons[q.correct].classList.add('correct');
+    feedback.className = 'quiz-feedback wrong show';
+    feedback.textContent = `✕ Netočno. ${q.explanation}`;
+  }
+  document.getElementById('nextBtn').classList.add('show');
+}
+
+function nextQuestion() {
+  current++;
+  if (current >= questions.length) showResults();
+  else loadQuestion();
+}
+
+function showResults() {
+  document.getElementById('quizCard').style.display = 'none';
+  document.getElementById('questionCounter').style.display = 'none';
+  document.getElementById('scoreTracker').style.display = 'none';
+  document.querySelector('.quiz-progress-bar').style.display = 'none';
+  document.querySelector('.quiz-meta-bar').style.display = 'none';
+
+  const pct = score / questions.length;
+  let title, message, badge;
+  if (pct === 1)       { title = "Savršen rezultat."; message = "Izvanredno. Radite na razini eksperta. Svako pitanje odgovoreno s preciznošću."; badge = "▲"; }
+  else if (pct >= 0.8) { title = "Odličan rad."; message = "Snažna izvedba. Demonstrirano visoko razumijevanje u većini kategorija."; badge = "◈"; }
+  else if (pct >= 0.6) { title = "Solidan temelj."; message = "Pristojna osnova. Pregledajte teme koje ste propustili i pokrenite procjenu ponovo."; badge = "◻"; }
+  else                 { title = "Potrebna obuka."; message = "Ne zaustavljajte se ovdje. Posjetite stranice Osnove i Prijetnje, zatim se vratite i pokušajte ponovno."; badge = "◯"; }
+
+  document.getElementById('finalScore').textContent = pad(score);
+  document.getElementById('resultTitle').textContent = title;
+  document.getElementById('resultMessage').textContent = message;
+  const badgeEl = document.getElementById('badgeArea');
+  badgeEl.textContent = badge;
+  badgeEl.style.fontFamily = "'Space Mono', monospace";
+  badgeEl.style.color = 'var(--accent)';
+  badgeEl.style.fontSize = '48px';
+
+  document.getElementById('progressFill').style.width = '100%';
+  document.getElementById('resultsScreen').style.display = 'block';
+}
+
+function restartQuiz() {
+  current = 0; score = 0; answered = false;
+  document.getElementById('scoreTracker').textContent = 'REZULTAT: 00';
+  document.getElementById('scoreTracker').style.display = '';
+  document.getElementById('questionCounter').style.display = '';
+  document.querySelector('.quiz-progress-bar').style.display = '';
+  document.querySelector('.quiz-meta-bar').style.display = '';
+  document.getElementById('quizCard').style.display = '';
+  document.getElementById('resultsScreen').style.display = 'none';
+  loadQuestion();
+}
+
+loadQuestion();
+</script>
+
+<script defer src="nav.js"></script>
+<script defer src="darkmode.js"></script>
+<script defer src="script.js"></script>
+</body>
+</html>

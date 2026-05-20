@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Obavještajni podaci o prijetnjama | Aegis</title>
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    (function(){ var t=localStorage.getItem('aegis-theme'); if(t==='dark') document.body.classList.add('dark'); })();
+  </script>
+</head>
+<body>
+
+<header></header>
+
+<section class="hero-subpage">
+  <div class="container fade-in">
+    <div class="hero-eyebrow">Obavještajni podaci o prijetnjama</div>
+    <h2>Uobičajene kibernetičke prijetnje</h2>
+    <p>Upoznajte neprijatelja. Razumijevanje ovih prijetnji prvi je korak ka zaštiti na internetu.</p>
+  </div>
+</section>
+
+<section class="container page">
+
+  <div class="threat-block fade-in" id="phishing-anchor">
+    <h3 class="threat-title">Phishing <span class="severity high">Visok rizik</span></h3>
+    <p class="threat-summary">Lažne poruke osmišljene da prevare korisnike da otkriju osjetljive podatke.</p>
+    <button class="read-more-btn" aria-expanded="false" aria-controls="phishing-details">Proširi //</button>
+    <div class="threat-details" id="phishing-details">
+      <p>Phishing napadi često dolaze putem e-pošte ili tekstualnih poruka i izgledaju kao da dolaze od pouzdanih izvora poput banaka, tehnoloških tvrtki ili vladinih agencija. Pokušavaju ukrasti lozinke, podatke kreditnih kartica ili instalirati malware. Uvijek provjerite neočekivane poruke, pažljivo provjerite adrese e-pošte pošiljatelja i nikada ne klikajte na sumnjive veze.</p>
+    </div>
+  </div>
+
+  <div class="threat-block fade-in" id="malware-anchor">
+    <h3 class="threat-title">Malware <span class="severity high">Visok rizik</span></h3>
+    <p class="threat-summary">Zlonamjerni softver koji oštećuje sustave ili stječe neovlašteni pristup.</p>
+    <button class="read-more-btn" aria-expanded="false" aria-controls="malware-details">Proširi //</button>
+    <div class="threat-details" id="malware-details">
+      <p>Malware uključuje viruse, crve, trojance, špijunski softver i adware. Može krasti podatke, špijunirati korisnike, oštećivati datoteke ili potpuno poremetiti rad. Širi se putem zlonamjernih preuzimanja, zaraženih privitaka e-pošte ili kompromitiranih web stranica. Instaliranje renomiranog sigurnosnog softvera i izbjegavanje sumnjivih preuzimanja pomaže u zaštiti od malwarea.</p>
+    </div>
+  </div>
+
+  <div class="threat-block fade-in" id="ransomware-anchor">
+    <h3 class="threat-title">Ransomware <span class="severity high">Kritično</span></h3>
+    <p class="threat-summary">Vrsta malwarea koji zaključava vaše datoteke i traži plaćanje za vraćanje pristupa.</p>
+    <button class="read-more-btn" aria-expanded="false" aria-controls="ransomware-details">Proširi //</button>
+    <div class="threat-details" id="ransomware-details">
+      <p>Ransomware šifrira vaše datoteke, čineći ih potpuno nedostupnima dok se ne plati otkupnina (obično u kriptovaluti). Nema jamstva da će datoteke biti vraćene čak i nakon plaćanja. Širi se putem zlonamjernih veza, privitaka e-pošte ili ranjivih softvera. Redovite offline sigurnosne kopije vaša su najbolja obrana — omogućuju obnavljanje bez plaćanja.</p>
+    </div>
+  </div>
+
+  <div class="threat-block fade-in">
+    <h3 class="threat-title">Socijalni inženjering <span class="severity medium">Srednji rizik</span></h3>
+    <p class="threat-summary">Psihološka manipulacija kojom se pojedince vara da otkriju povjerljive podatke.</p>
+    <button class="read-more-btn" aria-expanded="false" aria-controls="socialeng-details">Proširi //</button>
+    <div class="threat-details" id="socialeng-details">
+      <p>Socijalni inženjering iskorištava ljudsku psihologiju — povjerenje, autoritet, hitnost i strah — umjesto tehničkih ranjivosti. Napadači se mogu predstavljati kao IT osoblje, rukovoditelji ili pouzdane usluge kako bi izvukli osjetljive podatke ili fizički pristup. Izmišljanje priča, mamljenje i quid pro quo uobičajene su taktike. Uvijek provjerite identitete putem službenih kanala prije dijeljenja bilo čega osjetljivog.</p>
+    </div>
+  </div>
+
+  <div class="threat-block fade-in" id="mitm-anchor">
+    <h3 class="threat-title">Man-in-the-Middle (MitM) <span class="severity high">Visok rizik</span></h3>
+    <p class="threat-summary">Napadači tajno presreću i eventualno mijenjaju komunikaciju između dvije strane.</p>
+    <button class="read-more-btn" aria-expanded="false" aria-controls="mitm-details">Proširi //</button>
+    <div class="threat-details" id="mitm-details">
+      <p>MitM napadi događaju se kada napadač zauzme poziciju između korisnika i usluge — presreće podatke poput lozinki, tokena sesije ili podataka kreditnih kartica. Uobičajeni su na nezaštićenom javnom Wi-Fi-u. Korištenje šifriranih veza (HTTPS), VPN-a i izbjegavanje osjetljivih zadataka na javnim mrežama značajno smanjuje ovaj rizik.</p>
+    </div>
+  </div>
+
+  <div class="threat-block fade-in">
+    <h3 class="threat-title">DoS i DDoS napadi <span class="severity high">Visok rizik</span></h3>
+    <p class="threat-summary">Preopterećenje sustava ili mreža kako bi usluge postale nedostupne legitimnim korisnicima.</p>
+    <button class="read-more-btn" aria-expanded="false" aria-controls="dos-details">Proširi //</button>
+    <div class="threat-details" id="dos-details">
+      <p>Napadi uskraćivanja usluge (DoS) preplave cilj prometom kako bi ga preopteretili. DDoS (distribuirani DoS) koristi tisuće kompromitiranih strojeva (botnet) za masivno pojačavanje napada. Mogu potpuno oboriti web stranice i usluge. Obrane uključuju filtriranje prometa, ograničavanje brzine, CDN usluge zaštite poput Cloudflarea i robusnu infrastrukturu.</p>
+    </div>
+  </div>
+
+  <div class="threat-block fade-in" id="cred-anchor">
+    <h3 class="threat-title">Punjenje vjerodajnicama <span class="severity medium">Srednji rizik</span></h3>
+    <p class="threat-summary">Korištenje procurjenih kombinacija korisničko ime/lozinka za pokušaj pristupa više računa.</p>
+    <button class="read-more-btn" aria-expanded="false" aria-controls="cred-details">Proširi //</button>
+    <div class="threat-details" id="cred-details">
+      <p>Kada web stranica doživi povredu podataka, milijuni kombinacija korisničkog imena i lozinke procure. Napadači koriste automatizirane alate kako bi isprobali iste vjerodajnice na bankarskim stranicama, e-pošti i društvenim mrežama. Zato je ponovna upotreba lozinki toliko opasna. Upravitelj lozinkama + jedinstvene lozinke za svaku stranicu + 2FA potpuno zaustavlja ovo.</p>
+    </div>
+  </div>
+
+  <div class="threat-block fade-in">
+    <h3 class="threat-title">Keyloggeri i špijunski softver <span class="severity high">Visok rizik</span></h3>
+    <p class="threat-summary">Softver koji tajno bilježi pritiske tipki ili nadzire aktivnost vašeg uređaja.</p>
+    <button class="read-more-btn" aria-expanded="false" aria-controls="keylog-details">Proširi //</button>
+    <div class="threat-details" id="keylog-details">
+      <p>Keyloggeri bilježe svaki pritisak tipke — hvatajući lozinke, brojeve kreditnih kartica i privatne poruke bez vašeg znanja. Špijunski softver nadzire širu aktivnost poput snimaka zaslona, povijesti pretraživanja i pristupa mikrofonu/kameri. Često dolaze u paketu s besplatnim softverom ili putem phishinga. Ažurirajte sustav, koristite antivirusni program i instalirajte samo pouzdani softver.</p>
+    </div>
+  </div>
+
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">Aegis<span class="footer-slash">//</span>Sustav</div>
+      <div class="footer-links">
+        <a href="index.html">Početna</a>
+        <a href="basics.html">Osnove</a>
+        <a href="threats.html">Prijetnje</a>
+        <a href="advanced.html">Napredno</a>
+        <a href="quiz.html">Kviz</a>
+        <a href="contact.html">Kontakt</a>
+      </div>
+    </div>
+    <div class="footer-copy">© 2026 Aegis · Samo za obrazovne svrhe</div>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('.read-more-btn').forEach(button => {
+    button.addEventListener('click', () => {
+      const content = document.getElementById(button.getAttribute('aria-controls'));
+      const isExpanded = button.getAttribute('aria-expanded') === 'true';
+      if (isExpanded) {
+        content.style.display = 'none';
+        button.setAttribute('aria-expanded', 'false');
+        button.textContent = 'Proširi //';
+      } else {
+        content.style.display = 'block';
+        button.setAttribute('aria-expanded', 'true');
+        button.textContent = 'Sažmi //';
+      }
+    });
+  });
+</script>
+
+<script defer src="nav.js"></script>
+<script defer src="darkmode.js"></script>
+<script defer src="script.js"></script>
+</body>
+</html>

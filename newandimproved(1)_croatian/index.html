@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aegis — Obrazovanje o kibernetičkoj sigurnosti</title>
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    (function(){
+      var t = localStorage.getItem('aegis-theme');
+      if(t==='dark') document.body.classList.add('dark');
+    })();
+  </script>
+</head>
+<body>
+
+<header></header>
+
+<section class="hero">
+  <div class="container fade-in">
+    <div class="hero-eyebrow">Besplatno obrazovanje o kibernetičkoj sigurnosti</div>
+    <h2>Ostani siguran u<br>digitalnom svijetu</h2>
+    <div class="hero-typewriter">
+      <span class="typewriter-text" id="typewriterEl"></span>
+    </div>
+    <p>Nekomercijalna obrazovna platforma koja pomaže svima razumjeti digitalne prijetnje i ostati informiran — bez tehničkog predznanja.</p>
+    <div class="hero-cta">
+      <a href="basics.html" class="btn-primary">Počni učiti</a>
+      <a href="quiz.html" class="btn-secondary">Riješite kviz</a>
+    </div>
+  </div>
+</section>
+
+<div class="trust-bar">
+  <div class="container">
+    <div class="trust-bar-inner">
+      <div class="trust-item"><span>15+ osnovnih tema</span></div>
+      <div class="trust-item"><span>Kviz s 15 pitanja</span></div>
+      <div class="trust-item"><span>Bez registracije</span></div>
+      <div class="trust-item"><span>Potpuno besplatno</span></div>
+    </div>
+  </div>
+</div>
+
+<section class="features-section">
+  <div class="container">
+    <div class="section-heading fade-in">
+      <h2>Sve što trebate</h2>
+      <p>Od osnova do naprednih prijetnji — jasno, praktično i bez žargona.</p>
+    </div>
+    <div class="features">
+
+      <div class="card fade-in" data-index="01">
+        <span class="card-icon">◈</span>
+        <h3>Osnove kibernetičke sigurnosti</h3>
+        <p>Savladajte enkripciju, autentifikaciju, higijenu lozinki, VPN-ove i sigurnosne temelje objašnjene na razumljiv način.</p>
+        <a href="basics.html" class="card-link">Istraži osnove //</a>
+      </div>
+
+      <div class="card fade-in" data-index="02">
+        <span class="card-icon">⚡</span>
+        <h3>Prijetnje i napadi</h3>
+        <p>Razumijte phishing, malware, ransomware, socijalni inženjering, DDoS napade i kako se obraniti od svakog od njih.</p>
+        <a href="threats.html" class="card-link">Otkrijte prijetnje //</a>
+      </div>
+
+      <div class="card fade-in" data-index="03">
+        <span class="card-icon">◻</span>
+        <h3>Napredne teme</h3>
+        <p>Web sigurnost, kriptografija, operativni sustavi, forenzika, reverzno inženjerstvo i CTF natjecanja.</p>
+        <a href="advanced.html" class="card-link">Napredno //</a>
+      </div>
+
+      <div class="card fade-in" data-index="04">
+        <span class="card-icon">▲</span>
+        <h3>Interaktivni kviz</h3>
+        <p>Testirajte znanje s 15 pitanja o stvarnim prijetnjama i najboljim praksama. Pratite rezultat odmah.</p>
+        <a href="quiz.html" class="card-link">Riješi kviz //</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">Aegis<span class="footer-slash">//</span>Sustav</div>
+      <div class="footer-links">
+        <a href="index.html">Početna</a>
+        <a href="basics.html">Osnove</a>
+        <a href="threats.html">Prijetnje</a>
+        <a href="advanced.html">Napredno</a>
+        <a href="quiz.html">Kviz</a>
+        <a href="contact.html">Kontakt</a>
+      </div>
+    </div>
+    <div class="footer-copy">© 2026 Aegis · Obrazovna platforma · Nekomercijalno · Svi sustavi rade normalno</div>
+  </div>
+</footer>
+
+<script>
+  const phrases = [
+    'nauči_osnove_kibernetičke_sigurnosti.',
+    'zaštiti_se_na_internetu.',
+    'ostani_ispred_prijetnji.'
+  ];
+  const el = document.getElementById('typewriterEl');
+  let phraseIndex = 0, charIndex = 0, deleting = false;
+
+  function type() {
+    const current = phrases[phraseIndex];
+    if (!deleting) {
+      el.textContent = current.slice(0, charIndex + 1);
+      charIndex++;
+      if (charIndex === current.length) { deleting = true; setTimeout(type, 2400); return; }
+    } else {
+      el.textContent = current.slice(0, charIndex - 1);
+      charIndex--;
+      if (charIndex === 0) { deleting = false; phraseIndex = (phraseIndex + 1) % phrases.length; setTimeout(type, 350); return; }
+    }
+    setTimeout(type, deleting ? 40 : 70);
+  }
+  setTimeout(type, 800);
+</script>
+
+<script defer src="nav.js"></script>
+<script defer src="darkmode.js"></script>
+<script defer src="script.js"></script>
+</body>
+</html>
